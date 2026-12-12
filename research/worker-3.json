@@ -1,0 +1,133 @@
+{
+  "worker": "researcher-3",
+  "niche": "Multi-Niche (AI Tools & Workflows, B2B SaaS, Mechanical Engineering & CAD)",
+  "keywordFocus": "contribute",
+  "leads": [
+    {
+      "id": "lead-mygreatlearning-com",
+      "domain": "mygreatlearning.com",
+      "siteName": "Great Learning Blog",
+      "niche": "AI Tools & Workflows",
+      "matchedKeyword": "become a contributor",
+      "guestPostUrl": "https://www.mygreatlearning.com/blog/become-a-contributor/",
+      "submissionRules": "900+ words in MS Word format; 100% original and unpublished. Strictly no AI-generated content (automatically rejected) and no promotional links. Covers Artificial Intelligence, Agentic AI, Data Science, Machine Learning, Cloud Computing, Software Development, and DevOps. Pitch 3–4 fresh topic ideas with a brief professional overview, writing samples, original images (.jpeg/.png), and a personal bio with relevant links (LinkedIn/portfolio). Editorial team replies within 4–5 working days.",
+      "wordCount": "900+ words",
+      "contact": "https://www.mygreatlearning.com/blog/become-a-contributor/",
+      "contactType": "form",
+      "status": "Qualified",
+      "verifiedAt": "2026-12-12T04:22:30Z",
+      "verificationNotes": "Verified live: active blog publishing daily in Dec 2026 (including 'Deploying an AI Agent in Production' on Dec 11, 2026 and 'From RAG to MCP to Multi-Agent Systems' on Dec 6, 2026). Open contributor guidelines with embedded submission form.",
+      "source": "browser-swarm"
+    },
+    {
+      "id": "lead-towardsdatascience-com",
+      "domain": "towardsdatascience.com",
+      "siteName": "Towards Data Science",
+      "niche": "AI Tools & Workflows",
+      "matchedKeyword": "become a contributor",
+      "guestPostUrl": "https://towardsdatascience.com/questions-96667b06af5/",
+      "submissionRules": "Longform technical articles and tutorials (up to ~25 min read per post, or multi-part columns/online books) on AI, Agentic AI, LLMs, Machine Learning, Data Science, and Programming. Must be original work by named individual authors (real name, photo, bio — no anonymous posts or promotional CTAs) with cited facts, commercially licensed datasets/images, and code blocks instead of screenshots. Submit via online contributor form (publication@towardsdatascience.com listed for form/licensing support); replies typically within 1 week; eligible for the TDS Author Payment Program.",
+      "wordCount": "Longform (up to 25 min read)",
+      "contact": "https://towardsdatascience.com/questions-96667b06af5/",
+      "contactType": "form",
+      "status": "Qualified",
+      "verifiedAt": "2026-12-12T04:22:30Z",
+      "verificationNotes": "Verified live: leading independent AI & Data Science publication actively publishing daily in Dec 2026 (latest posts Dec 11, 2026 including Agentic AI, LLMs, and coding agent workflows). Open contributor program with submission form and support email.",
+      "source": "browser-swarm"
+    },
+    {
+      "id": "lead-auraautomate-com",
+      "domain": "auraautomate.com",
+      "siteName": "Aura Automate",
+      "niche": "AI Tools & Workflows",
+      "matchedKeyword": "editorial guidelines",
+      "guestPostUrl": "https://auraautomate.com/write-for-us/",
+      "submissionRules": "Original, human-reviewed practical tutorials, guides, and case studies covering AI automation, AI agents, workflow automation & integrations, AI tools & SaaS, and business productivity. Requires clear title, descriptive headings, practical examples, cited claims, and original screenshots/visuals; no keyword stuffing, spun content, or unnecessary promotion. Email proposed topic or completed article with name, short author bio, proposed title, and writing samples/website.",
+      "wordCount": "Not specified (practical guides)",
+      "contact": "Theauraautomate@gmail.com",
+      "contactType": "email",
+      "status": "Qualified",
+      "verifiedAt": "2026-12-12T04:22:30Z",
+      "verificationNotes": "Verified live: active AI automation and workflow blog publishing in Oct–Nov 2026 (latest post Nov 10, 2026 on AI sales automation workflows). Explicit Editorial Guidelines section and direct submission email listed.",
+      "source": "browser-swarm"
+    },
+    {
+      "id": "lead-piperocket-digital",
+      "domain": "piperocket.digital",
+      "siteName": "PipeRocket Digital",
+      "niche": "B2B SaaS",
+      "matchedKeyword": "guest post guidelines",
+      "guestPostUrl": "https://piperocket.digital/write-for-us-digital-marketing-seo-ppc/",
+      "submissionRules": "Minimum 2,000+ words; exclusive, original, plagiarism-free content (no AI-generated or spun drafts, no promotional ads). Covers B2B & SaaS marketing, SaaS SEO, PPC, AEO/GEO, Demand Generation & ABM, Content Strategy, Marketing Analytics, and CRO. Pitch first before writing: send a working title, 2–3 sentence angle, brief author bio, and writing sample. Published contributors receive an author byline and 1 do-follow backlink.",
+      "wordCount": "2,000+ words",
+      "contact": "omar@piperocket.digital",
+      "contactType": "email",
+      "status": "Qualified",
+      "verifiedAt": "2026-12-12T04:22:30Z",
+      "verificationNotes": "Verified live: B2B SaaS marketing agency blog actively publishing and updating guides through Dec 1, 2026 (70+ B2B SaaS clients). 'Guest Contributions Open' banner, strict editorial standards, and direct editorial email explicitly listed.",
+      "source": "browser-swarm"
+    },
+    {
+      "id": "lead-saasxtra-com",
+      "domain": "saasxtra.com",
+      "siteName": "SaaSXtra",
+      "niche": "B2B SaaS",
+      "matchedKeyword": "write for us",
+      "guestPostUrl": "https://saasxtra.com/write-for-us/",
+      "submissionRules": "Minimum 1,500 words; original, unpublished B2B SaaS practitioner articles with short paragraphs, clear subheadings, practical examples/frameworks/case studies, and 3–5 relevant images, charts, or diagrams. Covers B2B SaaS growth & retention, product-led growth, SaaS marketing & SEO, pricing, metrics, tools, and AI for business. Free editorial posts must be educational and non-promotional (no commercial anchor links; do-follow link in author bio). Email pitch with subject 'Guest Post on SaaSXtra', working title, key takeaways, target reader, bio, and headshot; replies within 2 business days.",
+      "wordCount": "1,500+ words",
+      "contact": "saasxtra@gmail.com",
+      "contactType": "email",
+      "status": "Qualified",
+      "verifiedAt": "2026-12-12T04:22:30Z",
+      "verificationNotes": "Verified live: active B2B SaaS publication (150+ articles) publishing in Nov–Dec 2026 (latest post Dec 3, 2026). Open free editorial guest post guidelines and explicit editorial email listed.",
+      "source": "browser-swarm"
+    },
+    {
+      "id": "lead-solidboris-com",
+      "domain": "solidboris.com",
+      "siteName": "SOLID BORIS (CADChain)",
+      "niche": "Mechanical Engineering & CAD",
+      "matchedKeyword": "write for us",
+      "guestPostUrl": "https://solidboris.com/our-blog/tpost/write-for-us-solidworks",
+      "submissionRules": "1,000–2,500 words; original, unpublished practical engineering posts based on first-hand project experience (name SOLIDWORKS version/add-ins used; own screenshots/renders with client details removed; AI allowed only for research/polishing). Covers SOLIDWORKS modelling, drawings & GD&T, sheet metal/weldments, SOLIDWORKS PDM, Simulation/FEA, CAM/3D printing, and CAD IP security. Up to 2 contextual links plus 1 bio link (50–100 word bio); submit in Google Doc or Word. Pitch first with subject 'Guest Post Pitch: [headline]'; editorial replies within 72 hours.",
+      "wordCount": "1,000–2,500 words",
+      "contact": "team@cadchain.com",
+      "contactType": "email",
+      "status": "Qualified",
+      "verifiedAt": "2026-12-12T04:22:30Z",
+      "verificationNotes": "Verified live: highly active CAD & mechanical engineering blog publishing near-daily in Dec 2026 (latest posts Dec 6, 2026). Guidelines updated Oct 15, 2026 with clear editorial checklist and direct pitch email.",
+      "source": "browser-swarm"
+    },
+    {
+      "id": "lead-sgd3d-co-uk",
+      "domain": "sgd3d.co.uk",
+      "siteName": "SGD 3D",
+      "niche": "Mechanical Engineering & CAD",
+      "matchedKeyword": "write for us",
+      "guestPostUrl": "https://sgd3d.co.uk/write-for-us/",
+      "submissionRules": "800–1,200 words written in clear UK English; original, plagiarism-checked work with H2/H3 headings, short paragraphs, cited sources, and high-resolution images with attribution. Covers 3D printing (FDM, SLA, SLS), additive manufacturing, CAD & engineering design, materials, and rapid prototyping for engineers, product designers, and manufacturers. Up to 1 contextual link in body plus 1 link in a 50–70 word author bio; no affiliate or sponsored links without prior agreement. Pitch first with subject 'Guest Post Pitch' before sending draft in Word or Google Docs.",
+      "wordCount": "800–1,200 words",
+      "contact": "guestposts@sgd3d.co.uk",
+      "contactType": "email",
+      "status": "Qualified",
+      "verifiedAt": "2026-12-12T04:22:30Z",
+      "verificationNotes": "Verified live: ISO 9001-certified UK 3D printing, CAD design, and 3D scanning firm actively updating its blog through 2026. Open guest post guidelines and dedicated guestposts@ editorial email explicitly listed.",
+      "source": "browser-swarm"
+    }
+  ],
+  "skipped": [
+    {
+      "domain": "selfcad.com",
+      "url": "https://www.selfcad.com/blog/write-for-us-on-3d-printing-submit-guest-blogs-on-3d-printing",
+      "niche": "Mechanical Engineering & CAD",
+      "reason": "Explicit pay-to-play model charging $100 per guest post, $50 for link insertion, and $500 to edit existing articles; guidelines post dates from Aug 2020 and lists no public editorial email or submission form."
+    },
+    {
+      "domain": "smash.vc",
+      "url": "https://smash.vc/write-for-us/",
+      "niche": "B2B SaaS",
+      "reason": "Explicitly closed standard guest post submissions ('this page used to be a standard write for us form. It isn't anymore... We're not looking for full draft submissions'); only open to ongoing reciprocal content partnerships with other site owners."
+    }
+  ]
+}

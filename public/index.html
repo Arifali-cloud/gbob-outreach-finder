@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Niche Guest-Post &amp; GBOB Outreach Finder</title>
+    <meta
+      name="description"
+      content="Lightweight editorial outreach workstation to discover, verify, qualify, and export niche guest-post and GBOB submission opportunities."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F766E'/%3E%3Cpath d='M9 11h14M9 16h10M9 21h7' stroke='%23FFFFFF' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='22.5' cy='20.5' r='3' fill='%2399F6E4'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <!-- Top Editorial Header & Export Action Bar -->
+      <header class="masthead">
+        <div class="masthead-copy">
+          <div class="brand-kicker">Editorial Outreach Workstation</div>
+          <h1>Niche Guest-Post &amp; GBOB Outreach Finder</h1>
+          <p class="masthead-subtitle">
+            Verify active contributor guidelines, capture public editorial contacts, and export
+            qualified prospects directly from <code>leads.json</code>.
+          </p>
+        </div>
+
+        <div class="masthead-actions">
+          <label class="toggle-control" for="mark-exported-checkbox">
+            <input type="checkbox" id="mark-exported-checkbox" />
+            <span>Mark exported after download</span>
+          </label>
+          <button type="button" id="export-csv-btn" class="btn btn-primary">
+            <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path
+                d="M10 3v9m0 0l-3.25-3.25M10 12l3.25-3.25M3.5 14.5v1a1.5 1.5 0 001.5 1.5h10a1.5 1.5 0 001.5-1.5v-1"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span id="export-csv-label">Export Qualified CSV (0)</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Compact Live Summary Strip -->
+      <section class="summary-strip" aria-label="Lead summary metrics">
+        <div class="metric-item">
+          <span class="metric-label">Total Leads</span>
+          <span class="metric-value mono" id="stat-total">0</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">Qualified</span>
+          <span class="metric-value mono metric-qualified" id="stat-qualified">0</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-label">Exported</span>
+          <span class="metric-value mono metric-exported" id="stat-exported">0</span>
+        </div>
+        <div class="metric-item metric-synced">
+          <span class="metric-label">Last Synced</span>
+          <span class="metric-value mono metric-time" id="stat-synced">Not synced yet</span>
+        </div>
+      </section>
+
+      <main class="workspace-main">
+        <!-- Niche & Keyword Research Control Bar -->
+        <section class="panel research-panel" aria-label="Niche and keyword discovery controls">
+          <div class="research-grid">
+            <!-- Target Niche -->
+            <div class="field-group">
+              <label class="field-label" for="niche-input">Target Niche</label>
+              <input
+                type="text"
+                id="niche-input"
+                class="text-input"
+                value="AI Tools & Workflows"
+                placeholder="e.g., AI Tools & Workflows"
+                autocomplete="off"
+              />
+              <div class="preset-row" role="group" aria-label="Niche presets">
+                <button
+                  type="button"
+                  class="preset-chip is-active"
+                  data-niche-preset="AI Tools & Workflows"
+                >
+                  AI Tools &amp; Workflows
+                </button>
+                <button
+                  type="button"
+                  class="preset-chip"
+                  data-niche-preset="B2B SaaS"
+                >
+                  B2B SaaS
+                </button>
+                <button
+                  type="button"
+                  class="preset-chip"
+                  data-niche-preset="Mechanical Engineering & CAD"
+                >
+                  Mechanical Engineering &amp; CAD
+                </button>
+              </div>
+            </div>
+
+            <!-- Target Keyword Phrases -->
+            <div class="field-group">
+              <label class="field-label" for="keyword-input">Target Keyword Phrases</label>
+              <div class="tag-editor" id="keyword-editor">
+                <div class="tag-list" id="keyword-chips" aria-label="Active keyword phrases"></div>
+                <div class="tag-input-row">
+                  <input
+                    type="text"
+                    id="keyword-input"
+                    class="tag-input"
+                    placeholder="Add phrase &amp; press Enter…"
+                    autocomplete="off"
+                  />
+                  <button
+                    type="button"
+                    id="add-keyword-btn"
+                    class="btn-inline"
+                    title="Add keyword phrase"
+                  >
+                    Add
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Discovery Pass Controls -->
+            <div class="field-group discovery-actions-group">
+              <label class="field-label" for="discovery-limit">Discovery Pass</label>
+              <div class="discovery-controls">
+                <div class="limit-wrap">
+                  <span class="limit-prefix">Sites</span>
+                  <select id="discovery-limit" class="select-input mono" aria-label="Site count limit">
+                    <option value="3">3</option>
+                    <option value="5" selected>5</option>
+                    <option value="8">8</option>
+                    <option value="10">10</option>
+                    <option value="15">15</option>
+                  </select>
+                </div>
+
+                <button type="button" id="run-discovery-btn" class="btn btn-primary btn-discover">
+                  <svg class="icon icon-run" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.6" />
+                    <path
+                      d="M13.2 13.2L16.5 16.5"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  <span class="btn-spinner" aria-hidden="true"></span>
+                  <span id="run-discovery-label">Run Discovery Pass</span>
+                </button>
+              </div>
+
+              <div class="secondary-actions">
+                <button type="button" id="reload-leads-btn" class="btn btn-ghost btn-sm">
+                  <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M16 10a6 6 0 11-1.76-4.24M16 4.5v3.25h-3.25"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  Reload leads.json
+                </button>
+                <button type="button" id="add-lead-btn" class="btn btn-ghost btn-sm">
+                  <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M10 4.5v11M4.5 10h11"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  Add Lead
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Discovery Status & Collapsible Verification Log -->
+          <div class="discovery-status-bar" id="discovery-status-bar" hidden>
+            <div class="status-bar-left">
+              <span class="status-indicator" id="discovery-status-dot" aria-hidden="true"></span>
+              <span id="discovery-status-text">Ready to run discovery pass.</span>
+            </div>
+            <button
+              type="button"
+              id="toggle-log-btn"
+              class="btn-link"
+              aria-expanded="false"
+              aria-controls="discovery-log"
+            >
+              Show verification log
+            </button>
+          </div>
+
+          <section id="discovery-log" class="discovery-log" hidden aria-label="Discovery verification log">
+            <div class="discovery-log-grid">
+              <div class="log-column">
+                <div class="log-heading">
+                  <span>Verified Targets</span>
+                  <span class="log-count mono" id="log-verified-count">0</span>
+                </div>
+                <ul class="log-list" id="log-verified-list"></ul>
+              </div>
+              <div class="log-column">
+                <div class="log-heading">
+                  <span>Skipped Candidates</span>
+                  <span class="log-count mono" id="log-skipped-count">0</span>
+                </div>
+                <ul class="log-list" id="log-skipped-list"></ul>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <!-- Filterable Results Table Section -->
+        <section class="panel results-panel" aria-label="Verified outreach leads">
+          <div class="table-toolbar">
+            <div class="search-wrap">
+              <svg class="icon search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.5" />
+                <path
+                  d="M13.2 13.2L16.5 16.5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <input
+                type="search"
+                id="search-input"
+                class="text-input search-input"
+                placeholder="Search domains, rules, contacts, or URLs…"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="filter-controls">
+              <div class="filter-item">
+                <label class="sr-only" for="niche-filter">Filter by niche</label>
+                <select id="niche-filter" class="select-input">
+                  <option value="All">All Niches</option>
+                </select>
+              </div>
+
+              <div class="filter-item">
+                <label class="sr-only" for="status-filter">Filter by status</label>
+                <select id="status-filter" class="select-input">
+                  <option value="All">All Statuses</option>
+                  <option value="New">New</option>
+                  <option value="Qualified">Qualified</option>
+                  <option value="Exported">Exported</option>
+                </select>
+              </div>
+
+              <div class="results-counter mono" id="results-counter">0 leads</div>
+            </div>
+          </div>
+
+          <div class="table-container">
+            <table id="leads-table" class="leads-table">
+              <thead>
+                <tr>
+                  <th scope="col" class="col-domain">Domain</th>
+                  <th scope="col" class="col-niche">Niche Category</th>
+                  <th scope="col" class="col-url">Guest Post Page URL</th>
+                  <th scope="col" class="col-rules">Submission Rules / Word Count</th>
+                  <th scope="col" class="col-contact">Public Contact</th>
+                  <th scope="col" class="col-status">Status</th>
+                </tr>
+              </thead>
+              <tbody id="leads-tbody"></tbody>
+            </table>
+          </div>
+
+          <!-- Empty State (no leads in store yet) -->
+          <div id="empty-state" class="empty-state" hidden>
+            <div class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path
+                  d="M4 6.5A2.5 2.5 0 016.5 4h11A2.5 2.5 0 0120 6.5v11a2.5 2.5 0 01-2.5 2.5h-11A2.5 2.5 0 014 17.5v-11z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                />
+                <path
+                  d="M8 9h8M8 13h5M8 17h3"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </div>
+            <h2>No verified outreach leads yet</h2>
+            <p>
+              Select a target niche and keyword phrases above, then run a discovery pass to pull
+              verified guest-post targets into <code>leads.json</code>.
+            </p>
+            <div class="empty-actions">
+              <button type="button" id="empty-run-btn" class="btn btn-primary">
+                Run Discovery Pass
+              </button>
+              <button type="button" id="empty-add-btn" class="btn btn-ghost">
+                Add Lead Manually
+              </button>
+            </div>
+          </div>
+
+          <!-- Filtered-Empty State (leads exist, none match active filters) -->
+          <div id="no-matches-state" class="empty-state empty-state-compact" hidden>
+            <h2>No leads match your current filters</h2>
+            <p>Try broadening your search query or resetting the niche and status filters.</p>
+            <button type="button" id="clear-filters-btn" class="btn btn-ghost">
+              Clear Filters
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="workspace-footer">
+        <span>Data persisted locally in <code>leads.json</code></span>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <span id="footer-skipped-summary">0 skipped candidates logged</span>
+      </footer>
+    </div>
+
+    <!-- Add Lead Modal -->
+    <div id="add-lead-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="add-lead-title">
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <div>
+            <h2 id="add-lead-title">Add Outreach Lead</h2>
+            <p class="modal-subtitle">Manually record a verified publication into <code>leads.json</code>.</p>
+          </div>
+          <button type="button" id="close-modal-btn" class="icon-btn" aria-label="Close modal">
+            <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path
+                d="M5 5l10 10M15 5L5 15"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <form id="add-lead-form" class="modal-form">
+          <div class="form-row-2">
+            <div class="field-group">
+              <label class="field-label" for="manual-domain">Domain *</label>
+              <input
+                type="text"
+                id="manual-domain"
+                name="domain"
+                class="text-input mono"
+                placeholder="example.com"
+                required
+              />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="manual-site-name">Site Name</label>
+              <input
+                type="text"
+                id="manual-site-name"
+                name="siteName"
+                class="text-input"
+                placeholder="Example Publication"
+              />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field-group">
+              <label class="field-label" for="manual-niche">Niche Category *</label>
+              <input
+                type="text"
+                id="manual-niche"
+                name="niche"
+                class="text-input"
+                value="AI Tools & Workflows"
+                required
+              />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="manual-word-count">Word Count</label>
+              <input
+                type="text"
+                id="manual-word-count"
+                name="wordCount"
+                class="text-input mono"
+                placeholder="1,200–2,000 words"
+              />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="manual-url">Guest Post Page URL *</label>
+            <input
+              type="url"
+              id="manual-url"
+              name="guestPostUrl"
+              class="text-input mono"
+              placeholder="https://example.com/write-for-us"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="manual-rules">Submission Rules / Summary</label>
+            <textarea
+              id="manual-rules"
+              name="submissionRules"
+              class="textarea-input"
+              rows="3"
+              placeholder="Original technical guides, no AI-generated fluff, 1 contextual link allowed…"
+            ></textarea>
+          </div>
+
+          <div class="form-row-3">
+            <div class="field-group span-2">
+              <label class="field-label" for="manual-contact">Public Contact Email or Form URL</label>
+              <input
+                type="text"
+                id="manual-contact"
+                name="contact"
+                class="text-input mono"
+                placeholder="editor@example.com or https://example.com/submit"
+              />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="manual-status">Status</label>
+              <select id="manual-status" name="status" class="select-input">
+                <option value="Qualified">Qualified</option>
+                <option value="New">New</option>
+                <option value="Exported">Exported</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="manual-notes">Verification Notes</label>
+            <input
+              type="text"
+              id="manual-notes"
+              name="verificationNotes"
+              class="text-input"
+              placeholder="Verified active blog, open to external contributors."
+            />
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" id="cancel-modal-btn" class="btn btn-ghost">Cancel</button>
+            <button type="submit" id="submit-lead-btn" class="btn btn-primary">Save Lead</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "niche-guest-post-outreach-finder",
+  "version": "1.0.0",
+  "description": "Lightweight local web app for discovering, verifying, qualifying, and exporting niche guest-post and GBOB outreach targets.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "discover": "node scripts/discover.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
